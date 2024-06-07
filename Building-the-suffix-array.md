@@ -63,6 +63,11 @@ cd unipept-index
 git submodule update --init --recursive
 ```
 
+**Swap to the high-memory gallade cluster**
+```sh
+module swap cluster/gallade
+```
+
 **Submit the PBS script to start the process**
 ```sh
 VSC_DATA_VO=/kyukon/data/gent/vo/000/gvo00038 qsub sa-builder/build.pbs
