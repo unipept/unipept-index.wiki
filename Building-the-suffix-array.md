@@ -1,5 +1,3 @@
-# Building the suffix array
-
 ## Build using the CLI
 
 ## Build using Docker
