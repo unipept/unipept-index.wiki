@@ -52,7 +52,22 @@ lz4cat taxons.tsv.lz4 > taxons.tsv
 
 ## Running the PBS job
 
+**Clone the [unipept-index](https://github.com/unipept/unipept-index) repository**
+```sh
+git clone https://github.com/unipept/unipept-index
+```
 
+**Go to the root of the repository and update the submodules**
+```sh
+cd unipept-index
+git submodule update --init --recursive
+```
+
+**Submit the PBS script to start the process**
+```sh
+VSC_DATA_VO=/kyukon/data/gent/vo/000/gvo00038 qsub sa-builder/build.pbs
+```
+VSC_DATA_VO has to contain the path to the virtual organisation.
 
 ## Troubleshooting
 
