@@ -19,7 +19,7 @@ git clone https://github.com/unipept/unipept-database
 ```
 **Run the `build_database` script:**
 ```
-./unipept-database/scripts/build_database.sh -i /mnt/data/index -d /mnt/data/tmp -m 2g suffix-array-index trembl https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz /mnt/data/tmp/tables
+sudo ./unipept-database/scripts/build_database.sh -i /mnt/data/index -d /mnt/data/tmp -m 2g suffix-array-index swissprot,trembl https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz,https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz /mnt/data/tmp/tables
 ```
 
 ## Moving the input files to the HPC VO
