@@ -42,32 +42,20 @@ git clone https://github.com/unipept/unipept-database
 sudo ./unipept-database/scripts/build_database.sh -i /mnt/data/uniprot-2024-03/index -d /mnt/data/tmp -m 2g suffix-array-index swissprot,trembl https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz,https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz /mnt/data/uniprot-2024-03/tables
 ```
 
+**Create the proteins.tsv and taxons.tsv file required to build/deploy the suffix array**
+```sh
+lz4cat /mnt/data/uniprot-2024-03/tables/uniprot_entries.tsv.lz4 | cut -f2,4,7,8 > /mnt/data/uniprot-2024-03/suffix-array/proteins.tsv
+lz4cat /mnt/data/uniprot-2024-03/tables/taxons.tsv.lz4 > /mnt/data/uniprot-2024-03/suffix-array/taxons.tsv
+```
+
 ## Moving the input files to the HPC VO
 
 > [!IMPORTANT]  
 > This section needs to be executed on a Unipept server!
 
 ```
-scp /mnt/data/uniprot-2024-03/tables/uniprot_entries.tsv.lz4 hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
-scp /mnt/data/uniprot-2024-03/tables/taxons.tsv.lz4 hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
-```
-
-## Preparing the input files on the HPC
-
-**Navigate to the virtual organisation (VO) where the files are stored**
-```sh
-cd /kyukon/data/gent/vo/000/gvo00038/suffix-array/
-```
-
-**Load the required modules on the HPC**
-```sh
-module load lz4/1.9.4-GCCcore-12.3.0
-```
-
-**Decompress and extract the required data for the Suffix Array Builder**
-```sh
-lz4cat uniprot_entries.tsv.lz4 | cut -f2,4,7,8 > proteins.tsv
-lz4cat taxons.tsv.lz4 > taxons.tsv
+scp /mnt/data/uniprot-2024-03/suffix-array/proteins.tsv hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
+scp /mnt/data/uniprot-2024-03/suffix-array/taxons.tsv hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
 ```
 
 ## Running the PBS job
