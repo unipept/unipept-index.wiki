@@ -76,7 +76,7 @@ screen
 
 **Load the data tables**
 ```sh
-./unipept-database/scripts/parallel_load.sh
+./unipept-database/scripts/parallel_load.sh "$INDEX_DIRECTORY/tables"
 ```
 
 **Load the indices**
