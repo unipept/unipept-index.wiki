@@ -4,6 +4,26 @@
 
 # Build using the HPC
 
+## Index storage setup
+
+> [!IMPORTANT]  
+> This section needs to be executed on a Unipept server!
+
+**Navigate to the data share**
+```sh
+cd /mnt/data
+```
+
+**Create the folder structure for the new index version**
+```sh
+sudo mkdir -p uniprot-2024-03/{index,suffix-array,tables}
+```
+
+**Set the right permissions**
+```sh
+sudo chmod -R 777 uniprot-2024-03
+```
+
 ## Creating the input files
 
 > [!IMPORTANT]  
@@ -19,7 +39,7 @@ git clone https://github.com/unipept/unipept-database
 ```
 **Run the `build_database` script:**
 ```
-sudo ./unipept-database/scripts/build_database.sh -i /mnt/data/index -d /mnt/data/tmp -m 2g suffix-array-index swissprot,trembl https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz,https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz /mnt/data/tmp/tables
+sudo ./unipept-database/scripts/build_database.sh -i /mnt/data/uniprot-2024-03/index -d /mnt/data/tmp -m 2g suffix-array-index swissprot,trembl https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz,https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz /mnt/data/uniprot-2024-03/tables
 ```
 
 ## Moving the input files to the HPC VO
@@ -28,8 +48,8 @@ sudo ./unipept-database/scripts/build_database.sh -i /mnt/data/index -d /mnt/dat
 > This section needs to be executed on a Unipept server!
 
 ```
-scp /mnt/data/tmp/tables/uniprot_entries.tsv.lz4 hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
-scp /mnt/data/tmp/tables/taxons.tsv.lz4 hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
+scp /mnt/data/uniprot-2024-03/tables/uniprot_entries.tsv.lz4 hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
+scp /mnt/data/uniprot-2024-03/tables/taxons.tsv.lz4 hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
 ```
 
 ## Preparing the input files on the HPC
