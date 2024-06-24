@@ -28,7 +28,33 @@ scp "hpc-tibo:${SA_FILE}" "${INDEX_DIRECTORY}/suffix-array"
 
 ## Deploying the suffix array
 
-TODO
+**Resuming the suffix array screen session**
+> [!WARNING]  
+> It is possible that the server has no `suffix-array` screen running yet. In that case you can execute the following command to start a session.
+> ```sh
+> screen -S suffix-array
+> ````
+
+```sh
+screen -r suffix-array
+```
+
+**Clone the [unipept-index](https://github.com/unipept/unipept-index) repository**
+```sh
+git clone https://github.com/unipept/unipept-index
+```
+
+**Go to the root of the repository, update the submodules and build the repository**
+```sh
+cd unipept-index
+git submodule update --init --recursive
+cargo build --release
+```
+
+**Start the suffix array**
+```sh
+./target/release/sa-server -d "$INDEX_DIRECTORY/suffix-array/proteins.tsv" -t "$INDEX_DIRECTORY/suffix-array/taxons.tsv" -i "$INDEX_DIRECTORY/suffix-array/sa_sparse3_compressed.bin"
+```
 
 ## Creating the database
 
