@@ -56,6 +56,25 @@ cargo build --release
 ./target/release/sa-server -d "$INDEX_DIRECTORY/suffix-array/proteins.tsv" -t "$INDEX_DIRECTORY/suffix-array/taxons.tsv" -i "$INDEX_DIRECTORY/suffix-array/sa_sparse3_compressed.bin"
 ```
 
-## Creating the database
+## Deploying the database
 
-TODO
+**Clone the [unipept-database](https://github.com/unipept/unipept-database) repository**
+```sh
+git clone https://github.com/unipept/unipept-database
+```
+
+**Create the new database**
+```sh
+# Replace USER and PASSWORD
+mysql -u USER -p PASSWORD < unipept-database/schemas/structure_no_index.sql
+```
+
+**Load the data tables**
+```sh
+./unipept-database/scripts/parallel_load.sh
+```
+
+**Load the indices**
+```sh
+./unipept-database/scripts/parallel_index.sh
+```
