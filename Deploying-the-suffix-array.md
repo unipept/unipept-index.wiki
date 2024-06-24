@@ -69,6 +69,11 @@ git clone https://github.com/unipept/unipept-database
 mysql -u USER -p PASSWORD < unipept-database/schemas/structure_no_index.sql
 ```
 
+**Start a new screen session because the loading will take some time**
+```sh
+screen
+```
+
 **Load the data tables**
 ```sh
 ./unipept-database/scripts/parallel_load.sh
