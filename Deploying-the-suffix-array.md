@@ -4,15 +4,22 @@
 
 # Deploy using the Unipept server
 
-## Moving files from the HPC virtual organisation
+## Exporting all variables
 
-**Variables**
-- PATH_OF_SA_BINARY = /kyukon/data/gent/vo/000/gvo00038/suffix-array/sa_sparse3_compressed.bin
-- PATH_OF_INDEX_DIRECTORY = /mnt/data/uniprot-2024-03
+Many commands expect some environment variables to be set. By executing the following code in your terminal, you can set all required variables.
+
+```sh
+export HPC_VO="/kyukon/data/gent/vo/000/gvo00038"
+export SA_FILE="${HPC_VO}/suffix-array/sa_sparse3_compressed.bin"
+export UNIPROT_VERSION="2024-03"
+export INDEX_DIRECTORY="/mnt/data/uniprot-${UNIPROT_VERSION}"
+```
+
+## Moving files from the HPC virtual organisation
 
 **Move the suffix array binary**
 ```sh
-scp hpc-tibo:PATH_OF_SA_BINARY PATH_OF_INDEX_DIRECTORY/suffix-array
+scp "hpc-tibo:${SA_FILE}" "${INDEX_DIRECTORY}/suffix-array"
 ```
 
 ## Deploying the suffix array
