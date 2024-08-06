@@ -70,9 +70,15 @@ lz4cat /mnt/data/uniprot-$UNIPROT_VERSION/tables/taxons.tsv.lz4 > /mnt/data/unip
 > [!IMPORTANT]  
 > This section needs to be executed on a Unipept server!
 
+**Set the HPC Virtual Organisation**
 ```
-scp /mnt/data/uniprot-2024-03/suffix-array/proteins.tsv hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
-scp /mnt/data/uniprot-2024-03/suffix-array/taxons.tsv hpc-tibo:/kyukon/data/gent/vo/000/gvo00038/suffix-array
+export HPC_VO_LOCATION="/kyukon/data/gent/vo/000/gvo00038"
+```
+
+**Move the files**
+```
+scp "/mnt/data/uniprot-$UNIPROT_VERSION/suffix-array/proteins.tsv" "hpc-tibo:$HPC_VO_LOCATION/suffix-array"
+scp "/mnt/data/uniprot-$UNIPROT_VERSION/suffix-array/taxons.tsv" "hpc-tibo:$HPC_VO_LOCATION/suffix-array"
 ```
 
 ## Running the PBS job
