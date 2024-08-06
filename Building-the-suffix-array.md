@@ -9,6 +9,11 @@
 > [!IMPORTANT]  
 > This section needs to be executed on a Unipept server!
 
+**Set the correct UniProt version**
+```sh
+UNIPROT_VERSION="2024.04"
+```
+
 **Navigate to the data share**
 ```sh
 cd /mnt/data
@@ -16,12 +21,17 @@ cd /mnt/data
 
 **Create the folder structure for the new index version**
 ```sh
-sudo mkdir -p uniprot-2024-03/{index,suffix-array,tables}
+sudo mkdir -p "uniprot-$UNIPROT_VERSION"/{index,suffix-array,tables}
 ```
 
 **Set the right permissions**
 ```sh
-sudo chmod -R 777 uniprot-2024-03
+sudo chmod -R 777 "uniprot-$UNIPROT_VERSION"
+```
+
+**Save the version number**
+```sh
+echo "$UNIPROT_VERSION" | tr '-' '.' > "uniprot-$UNIPROT_VERSION/suffix-array/.version"
 ```
 
 ## Creating the input files
