@@ -43,10 +43,17 @@ echo "$UNIPROT_VERSION" | tr '-' '.' > "uniprot-$UNIPROT_VERSION/suffix-array/.v
 ```sh
 git clone https://github.com/unipept/unipept-database
 ```
+
 **Build all the binaries:**
 ```sh
 ./unipept-database/scripts/build_binaries.sh
 ```
+
+**Start a new screen session:**
+```sh
+screen
+```
+
 **Run the `build_database` script:**
 ```
 sudo ./unipept-database/scripts/build_database.sh -i "/mnt/data/uniprot-$UNIPROT_VERSION/index" -d /mnt/data/tmp -m 2g suffix-array swissprot,trembl https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_sprot.dat.gz,https://ftp.expasy.org/databases/uniprot/current_release/knowledgebase/complete/uniprot_trembl.dat.gz "/mnt/data/uniprot-$UNIPROT_VERSION/tables"
