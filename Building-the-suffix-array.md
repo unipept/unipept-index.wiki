@@ -11,7 +11,7 @@
 
 **Set the correct UniProt version**
 ```sh
-UNIPROT_VERSION="2024.04"
+export UNIPROT_VERSION="2024.04"
 ```
 
 **Navigate to the data share**
