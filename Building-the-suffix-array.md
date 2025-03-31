@@ -25,7 +25,7 @@ sudo chmod -R 777 "uniprot-${uniprot_version}"
 echo "${uniprot_version}" | tr '-' '.' > "uniprot-${uniprot_version}/suffix-array/.version"
 ```
 
-Before we can start constructing a new version of the suffix array, we need to prepare some of it's input files. For this, we need to use the [unipept-database](https://github.com/unipept/unipept-database) repository. Clone this repository, and follow the instructions written [here](https://github.com/unipept/unipept-database/wiki/Build-Database-(sh)#for-the-suffix-array) to prepare all the files necessary for the suffix array.
+Before we can start constructing a new version of the suffix array, we need to prepare some of it's input files. For this, we need to use the [unipept-database](https://github.com/unipept/unipept-database) repository. Clone this repository, and follow the instructions written [here](https://github.com/unipept/unipept-database/wiki/Building-the-database#for-the-suffix-array) to prepare all the files necessary for the suffix array.
 
 **Check that the following files are available after running the `build_database.sh` script, these are required by the suffix array to be constructed**
 * `/mnt/data/uniprot-${uniprot_version}/tables/uniprot_entries.tsv.lz4`
