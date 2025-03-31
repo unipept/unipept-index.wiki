@@ -3,9 +3,6 @@ Welcome to the Unipept Index wiki page. This wiki contains guides on how to cons
 # Guides
 * [Building the Unipept Index](https://github.com/unipept/unipept-index/wiki/Building-the-suffix-array)
 
-# Commands
-## sa-builder
-
 # Background information
 * [K-mers bound lookup table](https://github.com/unipept/unipept-index/wiki/K%E2%80%90mer-bounds-lookup-table)
 
