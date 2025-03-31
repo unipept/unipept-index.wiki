@@ -1,3 +1,6 @@
+# Preparations
+Before we can start constructing a new version of the suffix array, we need to prepare some of it's input files.
+
 # Build using the CLI
 
 # Build using Docker
