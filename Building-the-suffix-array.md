@@ -43,7 +43,9 @@ lz4cat /mnt/data/uniprot-${uniprot_version}/tables/uniprot_entries.tsv.lz4 | cut
 ```
 
 # Building the suffix array
-Make sure that you've cloned this repository and that you've pulled the most recent changes from the `main` branch.
+> [!IMPORTANT]  
+> Make sure to always pull the latests code changes from the `main` branch of this repository before running any of the commands below.
+
 In order to start the construction of the suffix array, you need to first compile the most recent version of the code using `cargo build --release`.
 
 ## Usage of the sa-builder command
