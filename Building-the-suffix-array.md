@@ -99,10 +99,9 @@ scp "/mnt/data/uniprot-$UNIPROT_VERSION/suffix-array/taxons.tsv" "hpc-tibo:$HPC_
 git clone https://github.com/unipept/unipept-index
 ```
 
-**Go to the root of the repository and update the submodules**
+**Go to the root of the repository**
 ```sh
 cd unipept-index
-git submodule update --init --recursive
 ```
 
 **Swap to the high-memory gallade cluster**
