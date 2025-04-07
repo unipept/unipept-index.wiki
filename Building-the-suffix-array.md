@@ -53,13 +53,15 @@ See [this page](https://github.com/unipept/unipept-index/wiki#sa-builder) for al
 ## Build using the CLI
 **Build the default suffix array used by the Unipept API**
 ```sh
-./target/release/sa-builder --database-file "/mnt/data/uniprot-${uniprot_version}/suffix-array/proteins.tsv" --output "/mnt/data/uniprot-${uniprot_version}/sa_sparse2_compressed.bin" -a "lib-sais" -s 2
+./target/release/sa-builder --database-file "/mnt/data/uniprot-${uniprot_version}/suffix-array/proteins.tsv" --output "/mnt/data/uniprot-${uniprot_version}/suffix-array/sa.bin" -a "lib-sais" -s 2 -c
 ```
 This command assumes that you're still using the same directory structure that was configured at the start of this document.
 
 Right now, the default configuration values for the suffix array that is running on the Unipept API machines are the following:
 * **sparseness:** `2`
 * **compressed:** `true`
+
+Note that this step can take several hours or days to complete.
 
 ## Build using the HPC
 ### Move the input files to the HPC VO
