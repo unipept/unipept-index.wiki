@@ -12,7 +12,7 @@ export uniprot_version=2025-01
 
 **Create all output and temporary directories required by the commands in this tutorial**
 ```sh
-sudo mkdir -p "/mnt/data/uniprot-${uniprot_version}"/{index,suffix-array,tables}
+sudo mkdir -p "/mnt/data/uniprot-${uniprot_version}"/{suffix-array,tables}
 ```
 
 **Set the right permissions**
